@@ -10,65 +10,97 @@ class BrightnessSelector extends StatelessWidget {
     ThemeCubit cubit = BlocProvider.of<ThemeCubit>(context);
     return BlocBuilder<ThemeCubit, ThemeState>(
       builder: (context, state) {
-        return Container(
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
+        return Row(mainAxisSize: MainAxisSize.min, children: [
           state.themeMode == ThemeMode.light
               ? IconButton.filled(
-                  icon: Icon(
+                  icon: const Icon(
                     Icons.light_mode,
                   ),
                   onPressed: () {},
                 )
               : IconButton.filledTonal(
-                  icon: Icon(
+                  icon: const Icon(
                     Icons.light_mode,
                   ),
                   onPressed: () {
                     cubit.changeThemeMode(ThemeMode.light);
+                    ScaffoldMessenger.of(context).removeCurrentSnackBar();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        behavior: SnackBarBehavior.floating,
+                        content: Text("Switched to light mode"),
+                        margin: EdgeInsets.all(10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                    );
                     Navigator.of(context).pop();
                   },
 
                   // isSelected: true,
                 ),
-          SizedBox(width: 10),
+          const SizedBox(width: 10),
           state.themeMode == ThemeMode.dark
               ? IconButton.filled(
-                  icon: Icon(
+                  icon: const Icon(
                     Icons.dark_mode,
                   ),
                   onPressed: () {},
                 )
               : IconButton.filledTonal(
-                  icon: Icon(
+                  icon: const Icon(
                     Icons.dark_mode,
                   ),
                   onPressed: () {
                     cubit.changeThemeMode(ThemeMode.dark);
+                    ScaffoldMessenger.of(context).removeCurrentSnackBar();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        behavior: SnackBarBehavior.floating,
+                        content: Text("Switched to dark mode"),
+                        margin: EdgeInsets.all(10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                    );
                     Navigator.of(context).pop();
                   },
 
                   // isSelected: true,
                 ),
-          SizedBox(width: 10),
+          const SizedBox(width: 10),
           state.themeMode == ThemeMode.system
               ? IconButton.filled(
-                  icon: Icon(
+                  icon: const Icon(
                     Icons.smartphone,
                   ),
                   onPressed: () {},
                 )
               : IconButton.filledTonal(
-                  icon: Icon(
+                  icon: const Icon(
                     Icons.smartphone,
                   ),
                   onPressed: () {
                     cubit.changeThemeMode(ThemeMode.system);
+                    ScaffoldMessenger.of(context).removeCurrentSnackBar();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        behavior: SnackBarBehavior.floating,
+                        content: Text("Switched to system mode"),
+                        margin: EdgeInsets.all(10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                    );
                     Navigator.of(context).pop();
                   },
 
                   // isSelected: true,
                 ),
-        ]));
+        ]);
       },
     );
   }

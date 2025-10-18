@@ -36,8 +36,7 @@ class ArticlesPage extends StatelessWidget {
                 close: state.close,
               );
             case ArticlesInitial _:
-            default:
-              return ArticlesLoadingView();
+              return const ArticlesLoadingView();
           }
         },
       ),

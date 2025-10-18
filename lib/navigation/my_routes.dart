@@ -3,41 +3,49 @@ import 'package:santa_clara/pages/generic/generic_page.dart';
 import 'package:santa_clara/pages/profile/profile_page.dart';
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
+
+import '../pages/images/images_page.dart';
 // import 'package:go_router/go_router.dart';
 
 class MyRoutes {
   static MyRoute home = MyRoute(name: 'home', path: '/');
   static MyRoute signIn = MyRoute(name: 'signIn', path: '/signIn');
+  static MyRoute error = MyRoute(name: 'error', path: '/error');
   static MyRoute verifyEmail =
       MyRoute(name: 'verifyEmail', path: '/verifyEmail');
+  static MyRoute images = MyRoute(name: 'images', path: 'images');
+  static MyRoute articles = MyRoute(name: 'articles', path: 'articles');
+  static MyRoute chat = MyRoute(name: 'chat', path: 'chat');
+  static MyRoute profile = MyRoute(name: 'profile', path: 'profile');
 }
 
 class IndexedRoutes {
-  final List<MyRoute> routes = [
+  static List<MyRoute> routes = [
     MyRoute(
-        name: 'images',
-        path: 'images',
-        label: 'Images',
-        icon: Icons.image,
-        child: GenericPage(title: "Images")),
+      name: MyRoutes.images.name,
+      path: MyRoutes.images.path,
+      label: 'Images',
+      icon: Icons.image,
+      child: const ImagesPage(),
+    ),
     MyRoute(
-        name: 'articles',
-        path: 'articles',
+        name: MyRoutes.articles.name,
+        path: MyRoutes.articles.path,
         label: 'Articles',
         icon: Icons.text_snippet,
-        child: ArticlesPage()),
+        child: const ArticlesPage()),
     MyRoute(
-        name: 'chat',
-        path: 'chat',
+        name: MyRoutes.chat.name,
+        path: MyRoutes.chat.path,
         label: 'Chat',
         icon: Icons.chat,
-        child: GenericPage(title: "Chat")),
+        child: const GenericPage(title: "Chat")),
     MyRoute(
-        name: 'profile',
-        path: 'profile',
+        name: MyRoutes.profile.name,
+        path: MyRoutes.profile.path,
         label: 'Profile',
         icon: Icons.person,
-        child: ProfilePage()),
+        child: const ProfilePage()),
   ];
 
   int getIndex(String path) {

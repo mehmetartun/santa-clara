@@ -8,11 +8,13 @@ class SignInPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       appBar: AppBar(
-        title: Text("Sign In"),
+        title: const Text("Sign In"),
       ),
       body: SignInScreen(
-        headerBuilder: (context, constraints, shrinkOffset) => SignInHeader(),
+        headerBuilder: (context, constraints, shrinkOffset) =>
+            const SignInHeader(),
         providers: [EmailAuthProvider()],
         actions: [
           AuthStateChangeAction<SignedIn>((context, state) {}),

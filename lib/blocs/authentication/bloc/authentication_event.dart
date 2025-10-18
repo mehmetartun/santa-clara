@@ -9,6 +9,12 @@ class AuthenticationInitializeEvent extends AuthenticationEvent {
   AuthenticationInitializeEvent({required this.authenticationRepository});
 }
 
+class AuthenticationErrorEvent extends AuthenticationEvent {
+  final String error;
+
+  AuthenticationErrorEvent({required this.error});
+}
+
 class AuthenticationSignInEvent extends AuthenticationEvent {}
 
 class AuthenticationSignOutEvent extends AuthenticationEvent {}

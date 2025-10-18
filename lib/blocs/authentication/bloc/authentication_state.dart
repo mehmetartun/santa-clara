@@ -17,3 +17,9 @@ final class AuthenticationVerifyEmailState extends AuthenticationState {}
 
 final class AuthenticationEmailVerificationScreenState
     extends AuthenticationState {}
+
+final class AuthenticationErrorState extends AuthenticationState {
+  final String error;
+
+  AuthenticationErrorState({required this.error});
+}
