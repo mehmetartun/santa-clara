@@ -28,7 +28,7 @@ If you want to create an app with **com.tesla.driver** then do the following in 
 ```zsh
 mkdir driver
 cd driver
-flutter create . --org tesla.com
+flutter create . --org com.tesla
 ```
 This will create the android and iOS files accordingly with a namespace of **com.tesla.driver**. 
 

@@ -21,14 +21,14 @@ class ScaffoldWithNavBar extends StatelessWidget {
       body: child,
       bottomNavigationBar: NavigationBar(
         destinations: List.generate(
-          IndexedRoutes().routes.length,
+          IndexedRoutes.routes.length,
           (index) {
             return NavigationDestination(
               // backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-              icon: Icon(
-                  IndexedRoutes().routes[index].icon ?? Icons.question_mark),
-              label: IndexedRoutes().routes[index].label ??
-                  IndexedRoutes().routes[index].name,
+              icon:
+                  Icon(IndexedRoutes.routes[index].icon ?? Icons.question_mark),
+              label: IndexedRoutes.routes[index].label ??
+                  IndexedRoutes.routes[index].name,
             );
           },
         ),

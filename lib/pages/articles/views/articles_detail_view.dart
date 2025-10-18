@@ -11,24 +11,30 @@ class ArticlesDetailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        drawer: MainDrawer(),
-        appBar: AppBar(title: Text("Article"), actions: [
-          IconButton(
-            icon: Icon(Icons.close),
+        drawer: const MainDrawer(),
+        appBar: AppBar(
+          title: const Text("Articles"),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
             onPressed: close,
-          )
-        ]),
+          ),
+        ),
         body: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(20.0),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text("Title", style: Theme.of(context).textTheme.labelSmall),
+                const SizedBox(height: 3),
                 Text(article.title,
                     style: Theme.of(context).textTheme.headlineMedium),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
+                Text("Author", style: Theme.of(context).textTheme.labelSmall),
+                const SizedBox(height: 3),
                 Text(article.author,
                     style: Theme.of(context).textTheme.titleMedium),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 Text(article.text,
                     style: Theme.of(context).textTheme.bodyMedium),
               ],

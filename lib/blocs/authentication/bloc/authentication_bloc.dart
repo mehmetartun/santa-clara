@@ -13,9 +13,6 @@ part 'authentication_state.dart';
 class AuthenticationBloc
     extends Bloc<AuthenticationEvent, AuthenticationState> {
   AuthenticationBloc() : super(AuthenticationInitialState()) {
-    on<AuthenticationEvent>((event, emit) {
-      // TODO: implement event handler - this is the abstract class
-    });
     on<AuthenticationInitializeEvent>((event, emit) {
       init(event, emit);
     });
@@ -39,6 +36,9 @@ class AuthenticationBloc
     });
     on<AuthenticationEmailVerificationCancelRequest>((event, emit) {
       emit(AuthenticationSignedInState(user: user!));
+    });
+    on<AuthenticationErrorEvent>((event, emit) {
+      emit(AuthenticationErrorState(error: event.error));
     });
   }
   late final AuthenticationRepository authenticationRepository;
@@ -78,9 +78,11 @@ class AuthenticationBloc
     }
   }
 
-  void verifyEmail(event, emit) {
+  void verifyEmail(event, emit) async {
     emit(AuthenticationVerifyEmailState());
-    authenticationRepository.verifyEmail(user?.email);
+    try {
+      await authenticationRepository.verifyEmail(user?.email);
+    } catch (e) {}
   }
 
   @override

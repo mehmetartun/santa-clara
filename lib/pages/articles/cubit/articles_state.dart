@@ -1,6 +1,5 @@
 part of 'articles_cubit.dart';
 
-@immutable
 sealed class ArticlesState {}
 
 final class ArticlesInitial extends ArticlesState {}

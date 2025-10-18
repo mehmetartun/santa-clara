@@ -3,21 +3,22 @@ import 'package:santa_clara/widgets/main_drawer.dart';
 import 'package:flutter/material.dart';
 
 class GenericPage extends StatelessWidget {
-  const GenericPage({super.key, required this.title});
+  const GenericPage({super.key, required this.title, this.body});
   final String title;
+  final Widget? body;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title), actions: [
+      appBar: AppBar(title: Text(title), actions: const [
         LoggedInUserAvatar(
           userAvatarSize: UserAvatarSize.small,
         )
       ]),
       body: Center(
-        child: Text(title),
+        child: body ?? Text(title),
       ),
-      drawer: MainDrawer(),
+      drawer: const MainDrawer(),
     );
   }
 }

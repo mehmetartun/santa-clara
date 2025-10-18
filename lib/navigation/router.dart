@@ -8,15 +8,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../pages/error/error_page.dart';
+import '../pages/images/image_detail_page.dart';
 import 'my_routes.dart';
 
-List<GoRoute> shellRoutes =
-    List.generate(IndexedRoutes().routes.length, (index) {
+List<GoRoute> shellRoutes = List.generate(IndexedRoutes.routes.length, (index) {
   return GoRoute(
-    name: IndexedRoutes().routes[index].name,
-    path: IndexedRoutes().routes[index].path,
+    name: IndexedRoutes.routes[index].name,
+    path: IndexedRoutes.routes[index].path,
     builder: (context, state) {
-      return IndexedRoutes().routes[index].child ?? Container();
+      return IndexedRoutes.routes[index].child ?? Container();
     },
   );
 });
@@ -41,6 +42,9 @@ GoRouter router(AuthenticationBloc authenticationBloc) {
       redirect: (context, state) {
         AuthenticationState authenticationState =
             BlocProvider.of<AuthenticationBloc>(context).state;
+        if (authenticationState is AuthenticationErrorState) {
+          return MyRoutes.error.path;
+        }
         if (authenticationState is AuthenticationVerifyEmailState ||
             authenticationState is AuthenticationEmailVerificationScreenState) {
           return MyRoutes.verifyEmail.path;
@@ -51,17 +55,59 @@ GoRouter router(AuthenticationBloc authenticationBloc) {
         if (state.fullPath?.startsWith("/signIn") ?? false) {
           return "/images";
         }
+        return null;
       },
       routes: [
         GoRoute(
           name: MyRoutes.home.name,
           path: MyRoutes.home.path,
-          builder: (context, state) => HomePage(),
+          builder: (context, state) => const HomePage(),
           routes: [
             ShellRoute(
               // observers: [MyNavObserver()],
               navigatorKey: shellNavigatorKey,
-              routes: shellRoutes,
+              routes: [
+                GoRoute(
+                    name: IndexedRoutes.routes[0].name,
+                    path: IndexedRoutes.routes[0].path,
+                    builder: (context, state) {
+                      return IndexedRoutes.routes[0].child ?? Container();
+                    },
+                    routes: [
+                      GoRoute(
+                        parentNavigatorKey: rootNavigatorKey,
+                        name: "imageDetail",
+                        path: "imageDetail",
+                        builder: (context, state) {
+                          String imageUrl =
+                              state.uri.queryParameters["imageUrl"] ?? "";
+
+                          return ImageDetailPage(imageUrl: imageUrl);
+                        },
+                      )
+                    ]),
+                GoRoute(
+                  name: IndexedRoutes.routes[1].name,
+                  path: IndexedRoutes.routes[1].path,
+                  builder: (context, state) {
+                    return IndexedRoutes.routes[1].child ?? Container();
+                  },
+                ),
+                GoRoute(
+                  name: IndexedRoutes.routes[2].name,
+                  path: IndexedRoutes.routes[2].path,
+                  builder: (context, state) {
+                    return IndexedRoutes.routes[2].child ?? Container();
+                  },
+                ),
+                GoRoute(
+                  name: IndexedRoutes.routes[3].name,
+                  path: IndexedRoutes.routes[3].path,
+                  builder: (context, state) {
+                    return IndexedRoutes.routes[3].child ?? Container();
+                  },
+                )
+              ],
               builder: (context, state, child) {
                 return ScaffoldWithNavBar(
                   child: child,
@@ -73,12 +119,17 @@ GoRouter router(AuthenticationBloc authenticationBloc) {
         GoRoute(
           name: MyRoutes.verifyEmail.name,
           path: MyRoutes.verifyEmail.path,
-          builder: (context, state) => VerifyEmailPage(),
+          builder: (context, state) => const VerifyEmailPage(),
         ),
         GoRoute(
           name: MyRoutes.signIn.name,
           path: MyRoutes.signIn.path,
-          builder: (context, state) => SignInPage(),
+          builder: (context, state) => const SignInPage(),
+        ),
+        GoRoute(
+          name: MyRoutes.error.name,
+          path: MyRoutes.error.path,
+          builder: (context, state) => const ErrorPage(),
         ),
       ]);
 }

@@ -7,8 +7,8 @@ class ArticlesLoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        drawer: MainDrawer(),
-        appBar: AppBar(title: Text("Articles")),
-        body: Center(child: CircularProgressIndicator()));
+        drawer: const MainDrawer(),
+        appBar: AppBar(title: const Text("Articles")),
+        body: const Center(child: CircularProgressIndicator()));
   }
 }
